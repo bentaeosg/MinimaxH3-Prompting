@@ -1,24 +1,64 @@
-# Dialogue Reliability Protocol — v1.6 (Text-Only Conversion Edition)
+# Dialogue Reliability Protocol — v2.1 (Unified Reference Contract + Event Isolation Edition)
 
 **Purpose:** Mandatory supplementary production protocol for converting the original approved storyboard-generation prompt directly into a MiniMax H3 full-reference video prompt, with particular attention to exact dialogue, speaker identity, clean speech boundaries, audio-source isolation, full-screen storyboard reconstruction, and cinematic detail.
 
-**Status:** Supersedes Dialogue Reliability Protocol v1.5. Works alongside Official Minimax Prompting Guidelines.txt, Minimax Positive Prompts.txt, and Stylistic Preferences.txt v1.1. It does not supersede official syntax or authorize redesign of the shot plan specified by the storyboard-generation prompt. The combined repair packages tested in November 2026 were reported successful by the user; no individual mechanism was isolated experimentally. These are reliability practices, not deterministic guarantees.
+**Status:** Supersedes Dialogue Reliability Protocol v2.0. Works alongside Official Minimax Prompting Guidelines.txt, and Stylistic Preferences.txt v1.1. It does not supersede official syntax or authorize redesign of the shot plan specified by the storyboard-generation prompt. The combined repair packages tested in November 2026 were reported successful by the user; no individual mechanism was isolated experimentally. These are reliability practices, not deterministic guarantees.
 
 ## 1. Mandatory references, order, and precedence
 
 Before each relevant conversion, actually read the complete contents, in order, of:
 1. Official Minimax Prompting Guidelines.txt
-2. Minimax Positive Prompts.txt
-3. Stylistic Preferences.txt
-4. DialogueProtocol.txt (this file)
+2. Stylistic Preferences.txt
+3. DialogueProtocol.txt (this file)
 
-If a file cannot be read, identify it and do not claim compliance with its unverified contents. Official guidance controls valid syntax; stylistic preferences control production-wide constraints; this protocol controls dialogue and permitted shot-time optimization. The original approved storyboard-generation prompt governs shot coverage, framing, camera geometry, action, and dialogue as written; an authoritative screenplay excerpt, if provided, governs exact scripted words and speaker identity when the prompt is ambiguous. Assigned character references govern facial identity and wardrobe. No storyboard image is supplied to ChatGPT or required for conversion. Report irreconcilable conflicts rather than silently choosing.
+**Removed dependency (v2.1):** `Minimax Positive Prompts.txt` is not a required input, must not be requested as a prerequisite, and its absence must not block conversion or be reported as a missing reference. Extended user testing found little to no additional value from this separate document in reducing video-generation inaccuracies or errors. Continue to apply the independently specified affirmative performance and audio-isolation techniques in Section 11 and any applicable instructions in the three mandatory references.
+
+If a file cannot be read, identify it and do not claim compliance with its unverified contents. Official guidance controls valid syntax; stylistic preferences control production-wide constraints; this protocol controls dialogue and permitted shot-time optimization. The original approved storyboard-generation prompt governs shot coverage, framing, camera geometry, action, and **current-video dialogue only**; an authoritative screenplay excerpt, if provided, governs exact scripted words and speaker identity when the prompt is ambiguous. Assigned character references govern facial identity and wardrobe. No storyboard image is supplied to ChatGPT or required for conversion. Report irreconcilable conflicts rather than silently choosing.
+
+### Canonical two-stage storyboard reference contract (mandatory for MiniMax conversion)
+
+**Stage A — ChatGPT conversion:** The user supplies the **original approved written storyboard-generation prompt**, duration and reference-upload assignments to ChatGPT. The **rendered storyboard image is NOT uploaded to ChatGPT** and must not be requested as a prerequisite. ChatGPT assumes the image depicts the approved written panels, without claiming to have inspected or verified it. If the rendered image differs, this text-only workflow cannot detect the discrepancy.
+
+**Stage B — MiniMax generation:** The user **ALWAYS uploads the rendered multi-panel storyboard image directly to MiniMax as `<Picture 0>`**. The user uploads the assigned character, prop and environment reference images as `<Picture 1>`, `<Picture 2>`, etc., according to the current video's explicit upload map. `<Picture 0>` is real at MiniMax generation time even though ChatGPT has not seen it. Every operator header MUST list `<Picture 0> — storyboard image (uploaded by user directly to MiniMax)` first, then all other assigned pictures. The engine-facing prompt MUST accurately reference `<Picture 0>` as the storyboard **shot-planning reference**, reconstructing each assigned panel as its own full-screen live-action shot; it must not animate the contact sheet or display borders, captions or multiple panels. `<Subject N>` labels are separate from `<Picture N>` and begin at 1.
+
+**Event-isolation boundary:** The image reference does not authorize extra actions or dialogue. The **current-video written shot plan and approved corrections** alone determine which events are executable. Incoming/outgoing handoffs and adjacent-video passages may supply physical state, camera geography and lighting, never additional spoken lines, strikes, kicks, reactions or future action. Sanitize excluded event descriptions **before** composing the final MiniMax prompt; do not quote them in prohibitions, summaries, soundscape or operator notes. For a split generation, only its explicitly allocated panels/events are executable. Keep a private event allowlist and check every dialogue tag and distinct physical event against it. If the written source is contradictory about ownership, ask instead of guessing.
 
 ## 2. Inputs and release gate
 
-Required: (a) original approved storyboard-generation prompt, with authoritative screenplay excerpt only where needed, (b) approved total duration (maximum 15 seconds), (c) explicit reference-upload map, and (d) any authorized exceptions, such as actual remote speech or unusual audio. A storyboard image and a Seedance prompt are NOT prerequisites. ChatGPT must derive the shot inventory solely from the supplied written storyboard-generation prompt, not request, inspect, or claim to have verified a generated storyboard image. If essential written information is missing, ask one targeted question or label the output PROVISIONAL and not release-ready. Never invent dialogue, duration, or speaker-to-shot assignment.
+Required: (a) original approved storyboard-generation prompt, with authoritative screenplay excerpt only where needed, (b) approved total duration (maximum 15 seconds), (c) explicit reference-upload map, and (d) any authorized exceptions, such as actual remote speech or unusual audio. A storyboard image is NOT supplied to ChatGPT, but it IS ALWAYS uploaded to MiniMax as `<Picture 0>`; a Seedance prompt is not a prerequisite. ChatGPT must derive the shot inventory solely from the supplied written storyboard-generation prompt, not request, inspect, or claim to have verified a generated storyboard image. If essential written information is missing, ask one targeted question or label the output PROVISIONAL and not release-ready. Never invent dialogue, duration, or speaker-to-shot assignment.
 
 **MiniMax reference-upload order (not ChatGPT inputs):** `<Picture 0>` storyboard image uploaded directly by the user to MiniMax; `<Picture 1>` first explicitly assigned character/asset; `<Picture 2>` second explicitly assigned character/asset; subsequent pictures as explicitly mapped. ChatGPT receives only the written storyboard-generation prompt and the text describing the reference assignments; it must not require the image files. Never assume `<Subject N>` equals `<Picture N>`. Subject numbering begins at 1. The operator header must identify the clip, selected duration, and every reference in upload order.
+
+## 2A. Strict current-video dialogue isolation (mandatory source sanitization)
+
+The storyboard-generation prompt is **source material, not text to copy wholesale**. Before drafting, separate the current video's actual shot and dialogue instructions from its previous-video recap, outgoing continuity handoff, next-video preview, and other cross-clip context.
+
+- **Only dialogue explicitly authorized for the current video may enter the MiniMax generation prompt.** Delete future-video spoken words from every section, including summary, shot directions, retention notes, continuity handoffs, negative constraints, examples, headings, and soundscape. Do not quote a future line even to say it must not be spoken. This exclusion also applies to unapproved dialogue from previous videos.
+- Incoming/outgoing continuity may contribute **nonverbal facts** needed now: positions, props, orientation, lighting, environment, completed actions, and physical state. Convert these into concise current-clip visual directions. Omit other videos' dialogue quotations, speaker cues, and conversational teasers.
+- If a preceding line explains the current character's pose or emotional state, describe that state without reproducing the earlier line. If the user explicitly approves an audible recap in the current clip, treat it as current-video dialogue and include it in the manifest.
+- Run a **cross-video quotation scan** before release: every quoted utterance and every `<d>` tag must map to the current-video dialogue manifest. The same authorized utterance appears only once, inside its shot's `<d>` tag.
+- A source instruction about what happens next is **not** authorization to include it in the current generation. If a handoff contradicts the current clip's shot plan, flag it rather than import extra dialogue.
+
+**Hard sanitization boundary (HUNTERS November 2026):** Treat all dialogue appearing in headings such as “previous video,” “final-panel continuity,” “next dialogue,” “handoff,” and “scene transition” as **non-authoritative for the current clip** unless the current video's explicit dialogue section and actual speaking shots independently authorize the exact same utterance. Extract physical continuity from these sections, but never copy their quoted speech, fragments, sample wording, or speaker cues into the output. Do not write “do not say [line],” “this line belongs to the next video,” or similar instructions containing excluded words. MiniMax may treat quoted text in a negative instruction as material to vocalize; exclusion must happen **before prompt composition**, not through a prohibition inside the generated prompt. This is a practical observed-risk model, not proof that MiniMax literally ignores every negative instruction.
+
+**Two-pass quarantine audit:** (1) Build an allowlist of exact current-video spoken utterances from the current-video dialogue section and speaking-shot descriptions, resolving conflicts against an authoritative screenplay where supplied. (2) Search the entire proposed MiniMax prompt, including operator notes, six sections, metadata, examples, summaries, and soundscape, for every adjacent-video utterance or recognizable fragment. Remove each occurrence, then confirm that each current-video utterance appears exactly once in one `<d>` tag and nowhere else in the copyable prompt. Preserve prior events only as nonverbal emotional or physical state. If current-video dialogue ownership is ambiguous, stop and ask rather than importing cross-video text.
+
+**Observed case:** GHOSTLINE Scene 12 Videos 03 and 04 initially generated speech belonging to adjacent clips when future dialogue appeared in source handoffs. Subsequent regenerated videos were reported successful after current-clip dialogue isolation and other prompt revisions.
+
+
+## 2B. Universal event isolation — dialogue AND physical actions
+
+### Cross-video event ownership — universal mandatory conversion gate
+
+This section governs VIDEO CONVERSION only; it does not alter storyboard design, scene planning, or the private continuity ledger. A storyboard-generation prompt is a mixed source containing executable current-video instructions and non-executable continuity/planning metadata. BEFORE composing any engine-facing prompt, isolate the current video (or explicitly assigned panel-range split) and create a private CURRENT-CLIP EVENT ALLOWLIST: (a) exact assigned dialogue and speaker, (b) each authorized distinct physical event, attack, defense, impact, reaction, prop action and effect, (c) camera cuts/moves, (d) initial physical state and permitted ongoing momentum, (e) final state reached by authorized events. An event is authorized by the current video's timed shot descriptions or a direct user-approved correction, NOT merely by appearing in an incoming/outgoing handoff, previous/next-video description, global summary, example, negative warning, or continuity note. If ownership is ambiguous or sources materially conflict, ask; never merge adjacent events.
+
+STATE IS NOT EVENT: The incoming handoff may supply positions, facing, contact configuration, props, damage, lighting, and existing momentum as a concise first-frame state. A preceding completed punch/kick/line is not replayed to establish that state. An outgoing handoff may identify the ending pose/momentum but cannot add a new attack, spoken response, recovery, collision or effect scheduled outside this clip. When a movement genuinely crosses a boundary, allocate each causal phase to the clip that owns it: depict only the phase assigned here, with physically continuous momentum; do not replay the earlier phase or anticipate the later phase. An unfinished action must not be artificially completed merely to make a self-contained arc. If the written plan does not identify the phase boundary, request clarification.
+
+STRICT OUTPUT QUARANTINE: Never paste excluded dialogue, quoted fragments, adjacent-video choreography, or descriptions of future attacks into ANY part of the engine-facing prompt, including summaries, negative restrictions, operator copy blocks, soundscape, camera directions, or final-state language. Do not include even 'do not perform [excluded event]' in the copyable generation text. Instead describe only affirmative authorized behavior and the current clip's stopping state. The converter may inspect the complete source privately but the final copyable prompt must be self-contained and current-clip-only.
+
+MANDATORY FINAL AUDIT: Check each audible utterance and each distinct visible physical event against the current-clip allowlist. Check that no event is performed twice within or across assigned panel ranges; no adjacent-video event appears as a teaser, instruction, negative example, or summary; initial state does not replay the preceding clip; and the final beat stops before any action or reply belonging to the next clip. Do not shorten, stretch, or compress the timeline by borrowing events from neighboring clips. The rule applies whether dialogue and action protocols are submitted separately or together, and to any split generation.
+
+**Dialogue-specific enforcement:** Existing Section 2A remains binding. The dialogue manifest must be based on the current video's actual speaking shots; dialogue mentioned only in a preceding/following-video handoff never becomes an authorized utterance. A listening character remains silent until a line is assigned within this clip. Do not allow the phrase 'prepares to respond' to become audible speech. For mixed action/dialogue videos, perform both the dialogue and physical-event audits.
 
 ## 3. Source authority and allowable optimization
 
@@ -34,16 +74,26 @@ Before drafting, construct two internal working tables:
 
 **Shot inventory (from text only):** written panel/shot index, specified frame geometry, camera angle and direction, foreground/background, visible people, described mouth visibility, initial visual state, essential action, permitted camera movement, lighting sources, location, intended emotion, and available duration. Mark unspecified attributes as unspecified; do not infer them from an unseen image.
 
-**Dialogue manifest:** one row per authorized vocal event: exact verbatim text and punctuation; speaking character; stable `<Subject N>`; global `(Sx)` assigned by first audible occurrence; shot/panel; estimated onset and natural completion; visible mouth; performance direction; previous and next event; intervening audio state; and whether any communication device or video display is present. Include explicit `SILENT` entries for all shots without speech and for meaningful pre-line, between-line, and post-line intervals.
+**Dialogue manifest:** one row per authorized vocal event: exact verbatim text and punctuation; speaking character; stable `<Subject N>`; global `(Sx)` assigned by first audible occurrence; shot/panel; estimated onset and natural completion; visible mouth; explicit face-on-screen cut time and speech onset time; stable voice identity and, where character identity makes it appropriate, masculine/feminine vocal register; performance direction; previous and next event; intervening audio state; and whether any communication device or video display is present. Include explicit `SILENT` entries for all shots without speech and for meaningful pre-line, between-line, and post-line intervals.
 
 The first human vocal sound must be the first word of the first authorized event. No pre-line mutter, throat-clear, synthetic syllable, unassigned background voice, or spoken notification. Natural nonvocal breathing is permitted only when consistent with the source.
+
+## 4A. Dialogue-duration feasibility gate (before writing the prompt)
+
+Assess **every speaking shot** before drafting the six sections. Estimate the natural spoken duration from word count, syntax, punctuation, emotional delivery, and the specific actor's speaking pace. A rough conversational planning range of **120–160 words/minute** may be used for initial screening, **not** as a hard rule or a promise about synthesis. Allow additional time for pauses, difficult phrasing, clear enunciation, and the visible speaker's pre-line establishment and post-line release. Very short words still require a visible speaker and natural settling time.
+
+For each shot, check: `available shot time ≥ visible-speaker establishment + natural dialogue time + necessary pauses + post-line release`. Also account for any essential physical action. Assess the whole clip: all required panels must have nonoverlapping windows, and the final panel must have its own reserved time.
+
+**STOP / ASK APPROVAL when feasibility fails.** Before producing a release-ready MiniMax prompt, tell the user which shot/line is too crowded, its current time window, and a practical revised schedule. Ask whether to (a) extend the clip within the engine's supported duration limit, (b) split it into separate generations with an editorial join, or (c) approve a specific storyboard/timing change. Do not silently extend the approved runtime, rush speech unnaturally, drop panels, move words between speakers, or claim the schedule is feasible. Where the schedule can be repaired by ordinary permitted redistribution inside the already-approved duration, do that without escalation.
+
+For four or more panels, pay special attention to the **last speaker-visible panel**: reserve the cut, establish that face first, then allow the complete final line and its silent reaction. An early panel's action or speech must not consume the next panel's screen time. If repeated failure persists despite feasible timing, suggest two shorter generations rather than relying on stronger wording alone.
 
 ## 5. Mandatory six-section output and detail standard
 
 Produce exactly these six MiniMax sections in order:
 `subject_definitions`, `summary`, `retention_analysis`, `detailed_description`, `overall_soundscape`, `non_diegetic_music`.
 
-Use official reference-label, retention-marker, shot, dialogue, and speaker syntax. Use `[reference generation]` when the storyboard is a planning reference rather than a literal first-frame image. In `detailed_description`, use `[Shot 1]` for the opening and `[Shot N] At MM:SS.mmm, ...` for subsequent hard cuts. The user-selected total duration must be explicit in the operator header and summary; the last shot ends at that duration.
+Use official reference-label, retention-marker, shot, dialogue, and speaker syntax. Prefer positive, concrete descriptions of the desired audio and performances throughout; preserve mandatory official syntax when it requires a literal value. Use `[reference generation]` when the storyboard is a planning reference rather than a literal first-frame image. In `detailed_description`, use `[Shot 1]` for the opening and `[Shot N] At MM:SS.mmm, ...` for subsequent hard cuts. The user-selected total duration must be explicit in the operator header and summary; the last shot ends at that duration.
 
 **High-detail standard:** A prompt must be complete, independently usable, and cinematically specific. Each shot should establish its full-frame composition, camera placement, correct character identity, posture and gaze, physical environment, light-source geography and facial-shadow direction, actions and emotional progression, authorized speech, natural sound, and cut. Preserve all relevant detail from the storyboard-generation prompt; never claim independent verification against a rendered image. Do not replace shot direction with vague instructions such as 'follow the storyboard.' The official guide's normal generation-description length is a guide, not a ceiling; prioritize the information load of the scene. Do not pad with redundant prohibitions, repetitive plot summaries, or duplicate dialogue.
 
@@ -58,9 +108,13 @@ The `<Subject N>` identifies the visible referenced character; `(Sx)` identifies
 
 ## 7. Dialogue-first construction and visual speaker proof
 
-Within each speaking shot: (1) establish the approved camera composition and correct speaker's face; (2) identify `<Subject N> (Sx)` and one concise, emotionally precise vocal direction; (3) place the single authorized `<d>` tag near the start of the shot's action description; (4) describe accurate synchronized mouth articulation; (5) specify natural vocal release, resting lips, and the storyboard-grounded silent follow-through. Keep detailed visual cinematography elsewhere in the same shot rather than burying the speech tag beneath long preambles.
+Within each speaking shot: (1) complete the cut and establish the approved camera composition and correct speaker's face **before audio onset**; (2) identify `<Subject N> (Sx)` and one concise, emotionally precise vocal direction; (3) place the single authorized `<d>` tag near the start of the shot's action description; (4) describe accurate synchronized mouth articulation; (5) specify natural vocal release, resting lips, and the storyboard-grounded silent follow-through. Keep detailed visual cinematography elsewhere in the same shot rather than burying the speech tag beneath long preambles.
 
-At a speaker change, the hard cut and the new speaking face must be established **before** the next voice starts. Do not allow the prior speaker to continue over the next character's reaction shot. In a two-shot, identify the speaking person unambiguously and describe the other as a non-speaking listener. The presence of a headset, microphone, or nearby monitor does not alter speaker ownership.
+**Hard face-before-voice gate (HUNTERS Video 11):** At the beginning of each vocal event, the camera must ALREADY show the actual speaker's face and readable mouth. The hard cut to that face must finish before the first audible phoneme. Set a small, feasible visual-establishment interval between cut and speech onset when needed; use an explicit timestamp or clear order (“cut to Kai; establish his face; then Kai begins speaking”). Do not let the voice begin over the preceding listener's face, during a transition, or over an unrelated close-up. Hold the correct speaking face throughout the utterance unless an explicitly authorized, technically feasible continuous-speaker cut is required. A visible listener must not lip-sync the speaker's words.
+
+**Voice identity lock:** Define each character's stable voice separately from their visual subject identity: e.g., a male character may require an adult masculine medium-low register with natural chest resonance, while a female character may require a natural adult feminine register, according to established characterization. Keep one `(Sx)` ID per speaking character, assigned by first audible occurrence, regardless of `<Subject N>` numbering or camera angle. Repeat the speaker-to-voice association concisely in the relevant speaking shot and summarize ownership in `overall_soundscape` without repeating dialogue text. Do not infer a gendered voice solely from which face was visible in a preceding shot. Explicit characterization is a reliability cue, not a guarantee of synthesis.
+
+At a speaker change, the hard cut and the new speaking face must be established **before** the next voice starts. Assign an explicit visual-first beat when helpful (for example, the new face appears at 00:08.000 and its line begins at 00:08.500); protect that beat in the shot schedule. Do not allow the prior speaker to continue over the next character's reaction shot. In a two-shot, identify the speaking person unambiguously and describe the other as a non-speaking listener. The presence of a headset, microphone, or nearby monitor does not alter speaker ownership.
 
 ## 8. Speech-window design: natural delivery and clean boundaries
 
@@ -88,11 +142,17 @@ For a **silent video-only feed** or displayed person, establish that its audio c
 
 For a scene with **authorized** remote dialogue, do not mute it indiscriminately: the approved speaker, timing, source, and on-screen/off-screen exception must be explicit. Because this production normally forbids off-screen voices, request approval when an audible remote speaker cannot be visibly shown speaking. Never remove a legitimate scripted reply to prevent hallucinations.
 
-## 11. Silence is a positive sound design, not merely a prohibition
+## 11. Positive prompting and silence as affirmative performance design
 
 In fully silent (no-dialogue) clips, use **zero `<d>` tags and zero speaker IDs**. Specify concrete visual performance and only authorized physical ambience: room tone, ventilation, permitted electronics, distant traffic, fabric movement, etc., if established by the source. Avoid 'indistinct murmurs,' 'human activity in the distance,' 'crowd voices,' or 'faint speech' when no human voice is intended. Do not add unrequested beeps, vocal notifications, radio responses, or mood-setting sound effects.
 
-In dialogue clips, each silent shot must explicitly say what the character *does* without speaking and what permitted sound continues. The same rule applies to silent intervals after a line. Use one concise global 'only tagged lines are spoken' instruction, with shot-specific audio-state definitions where needed; do not overwhelm the model with repeated escalating negative lists.
+In dialogue clips, each silent shot must explicitly say what the character *does* without speaking and what permitted sound continues. The same rule applies to silent intervals after a line. **Default to affirmative language**: "both characters remain silent," "lips remain gently closed and still," "the character listens through eye movement and facial expression," "only room ventilation and distant traffic are audible," "the voice ends before the hard cut." Use an affirmative, shot-specific vocal timeline. Keep one concise global speech-event ownership rule rather than repeated escalating negative lists.
+
+**Avoid negative-prompt trigger saturation.** MiniMax may react unpredictably to forbidden concepts named repeatedly. Avoid repeatedly writing "no music," "no extra dialogue," "no talking," or a verbatim line that must not be spoken. Describe the desired soundtrack as **unaccompanied diegetic production audio**, comprising only source-authorized environmental sounds and designated speech events. A short negative safeguard is permissible where essential, but it must never quote unauthorized or future dialogue.
+
+**Silent reaction close-ups:** Explicitly establish the listener's face for the entire shot; lips remain naturally closed and motionless from first to final frame, while the eyes and subtle facial tension carry the response. The voice of the preceding speaker ends before the cut. This prevents a silent reaction from being misread as an invitation to echo the previous word.
+
+**Positive-only is a preference, not an absolute ban.** Official syntax, a required explicit `None` value, or a small essential restriction can be retained. The observed improvements followed combined changes, not a controlled test proving negative wording alone caused failure.
 
 ## 12. Voice performance aligned to visual acting
 
@@ -110,13 +170,13 @@ Use positive, concrete opening geometry (e.g., where the seated figure, window, 
 
 Preserve the written storyboard-generation prompt's specified camera direction, framing, spatial relationships, character visibility, prop continuity, and established light-source positions. Distinguish **camera direction** from a character's **eyeline**. Explicitly state the background behind the speaking face when that prevents a wrong-angle or wrong-person shot. Preserve dimensional facial lighting, natural skin, readable shadow-side eyes, motivated practical/window/monitor illumination, and controlled negative fill when compatible with the approved scene. Do not add lighting fixtures or move characters solely to create a prettier image.
 
-Hard cuts occur at the optimized times regardless of whether incidental motion would otherwise continue. For action-heavy shots, begin with essential information already visually established where the approved panel permits; avoid lengthy setup that steals the next speaker's shot. Do not invent extra inserts, duplicates, camera moves, or altered panel coverage to rescue timing.
+Hard cuts occur at the optimized times regardless of whether incidental motion would otherwise continue. Reserve a nonoverlapping interval for **every** panel, especially the last panel; specify the new on-screen identity at the exact cut and, when useful, a short silent visual-establishment beat before that character speaks. For action-heavy shots, begin with essential information already visually established where the approved panel permits; avoid lengthy setup that steals the next speaker's shot. Do not invent extra inserts, duplicates, camera moves, or altered panel coverage to rescue timing.
 
 ## 15. `overall_soundscape` and `non_diegetic_music` separation
 
 `overall_soundscape` summarizes only the permitted environmental sound layers and the number/order/source of authorized dialogue events if useful. It must NOT repeat any scripted dialogue text, `<d>` tags, or invented speech. For a communications scene, explicitly separate quiet local room tone from any intentionally silent headset/monitor. Specify ambience-only intervals after the final line when material. Do not add speech-like 'murmurs' as a default ambience.
 
-`non_diegetic_music` must use the user's mandatory rule: `None. Absolutely no background music, score, instrumental music, musical transitions, or music of any kind. Music will be added only in post-production.`
+`non_diegetic_music` should state the intended sound positively while honoring any **explicit official syntax requirement**: `None. Soundtrack consists exclusively of diegetic production audio: source-authorized room tone, environmental sounds, and assigned speech events. Clean unaccompanied audio for later post-production scoring.` If the currently verified official guidelines require a different literal field value, use that required syntax and keep the surrounding explanation affirmative. Avoid listing unwanted musical genres or instruments; avoid repeatedly introducing the word "music" in other sections.
 
 ## 16. Mandatory pre-release audits (BLOCK on failure)
 
@@ -125,13 +185,14 @@ Hard cuts occur at the optimized times regardless of whether incidental motion w
 - Every written panel/shot mapped exactly once to a full-screen shot, in the specified order, with no invented or omitted composition.
 - Opening frame at 00:00.000 is explicitly the full-screen physical first-panel scene described by the prompt; no contact sheet or animated storyboard.
 - Correct identity from assigned turnaround; wardrobe, props, blocking, camera, lighting, and action continuity preserved.
-- All cut times feasible and within the approved duration (maximum 15 seconds); no preceding action overruns a speaking shot.
+- All cut times feasible and within the approved duration (maximum 15 seconds); natural dialogue duration has been estimated per shot, including visual-establishment and release time. Any infeasible schedule has been stopped and referred to the user for approval. No preceding action overruns a speaking shot.
+- Each storyboard panel has an explicit reserved, nonoverlapping time window; the final panel is guaranteed a scheduled visual cut and adequate time for its correct visible speaker.
 
 **Dialogue manifest audit**
-- Every scripted word and line present in exact chronological order; no substitutions, omissions, or additional words.
+- Every **current-video** scripted word and line present in exact chronological order; no substitutions, omissions, or additional words. Previous/next-video quotations and spoken previews have been removed from the entire output, including handoffs, negative examples, operator commentary, and recognizable fragments; no excluded line appears even as a prohibition.
 - Exactly one `<d>` tag per authorized dialogue event; zero tags for a silent clip; no duplicate quoted lines outside tags.
 - Stable `(Sx)` by first vocal occurrence, correct `<Subject N>`, and visibly articulating correct speaker for every event.
-- Each line begins after its face is established, fits naturally, and finishes before the next event/cut unless an explicitly approved exception applies.
+- Each line begins only after its own speaker’s face is visibly established, with stable character-to-voice identity and appropriate vocal register, fits naturally, and finishes before the next event/cut unless an explicitly approved exception applies.
 - Continuous statements are not unnecessarily fragmented across shots.
 - Each speaking shot specifies natural vocal release, resting mouth, and storyboard-grounded nonverbal follow-through.
 - All silent gaps, final-line remainder, and fully silent shots have a concrete environmental-only or true-silence audio state.
@@ -140,7 +201,7 @@ Hard cuts occur at the optimized times regardless of whether incidental motion w
 
 **Format and delivery audit**
 - Six official sections, correct labels, official shot timestamp format, valid `<d>[Language] ...</d>` tags, and correct reference order.
-- `overall_soundscape` contains no duplicated line or dialogue tag; music is explicitly none.
+- `overall_soundscape` contains no duplicated line or dialogue tag; `non_diegetic_music` uses the required syntax and affirmative diegetic-only audio direction.
 - Prompt is detailed and standalone, not a terse summary or a wall of repetitive negative constraints.
 - Before the prompt, provide a compact operator header and optimized shot schedule (shot, time range, visible speaker, exact line or SILENT, material reassignment).
 - Deliver one complete copy/paste-ready prompt. If any blocking input or contradiction remains, ask or mark PROVISIONAL instead of falsely passing the audit.
@@ -161,11 +222,19 @@ Hard cuts occur at the optimized times regardless of whether incidental motion w
 
 **G. Pre-first-line or between-line vocal filler:** Define environmental-only audio in the specific gap, keep the correct mouth at rest, and avoid prose implying an impending reply.
 
-**H. Action overrun or missing speaker shot:** Pre-establish approved key information, reduce incidental setup, enforce hard cuts, and establish the speaking face at the new shot's start.
+**H. Action overrun or missing speaker shot:** Check natural dialogue feasibility and reserved panel windows; pre-establish approved key information, reduce incidental setup, enforce hard cuts, and establish the correct speaking face before the line. If insufficient time, STOP and ask permission to extend or split; never silently steal the final panel.
 
 **I. Storyboard contact sheet or wrong opening frame:** State the exact Panel 1 full-screen physical composition at 00:00.000, not a generic prohibition alone; if persistent, request a different reference preparation workflow.
 
-**J. Persistent failure after one or two targeted repairs:** Stop nearly identical reruns. Offer user-approved separate speaking-shot generations and editorial assembly, or a controlled external dialogue track where suitable. Neither guarantees success.
+**J. Future-video dialogue spoken in the current clip:** Remove every future utterance from source-derived handoffs, summary, examples, soundscape, and negative instructions. Keep only nonverbal continuity. Recheck that every quoted line belongs to the current-video manifest.
+
+**K. Wrong voice gender, wrong speaker identity, or voice begins on listener's face:** First inspect the exact frame at the first audible phoneme. Check whether the correct speaker's face and mouth are already on screen; repair the shot cut and add a visual-first interval before speech. Lock `(Sx)` to the correct `<Subject N>` and specify a consistent vocal register appropriate to that character. Keep the entire utterance on the correct visible speaking face where possible. Treat an incorrect voice register and a mistimed speaker cut as potentially separate failures; neither diagnosis alone is proven until the retest.
+
+**K2. Correct voice on wrong visible face / final panel skipped:** Treat as a **shot-execution failure**, not merely a voice-assignment failure. Assign explicit nonoverlapping cut times, reserve a visible-speaker establishment beat, and ensure final dialogue begins only after the correct face appears. Check duration; seek approval for extension or split if needed.
+
+**L. Silent reaction echoes the preceding word:** Make the reaction a full-duration, closed-mouth visual performance with eyes/facial expression carrying meaning. Keep the prior word only in its single dialogue tag, and end its vocal event before the reaction cut.
+
+**M. Persistent failure after one or two targeted repairs:** Stop nearly identical reruns. Offer user-approved separate speaking-shot generations and editorial assembly, or a controlled external dialogue track where suitable. Neither guarantees success.
 
 When repairing, preserve already successful lines, shots, visual assets, and duration unless a broader rebuild is necessary or requested. If the user requests a complete rebuild, reconstruct from the authoritative written storyboard-generation prompt, any supplied script excerpt, and the asset map rather than patching old prose.
 
@@ -173,7 +242,17 @@ When repairing, preserve already successful lines, shots, visual assets, and dur
 
 Maintain a concise log for each test: clip identifier, failure symptom, revised prompt version, exact changed sections, user-reported regeneration result, and confidence category: **confirmed observed outcome**, **plausible unisolated mechanism**, or **untested fallback**. User-confirmed successful regeneration validates the *combined revision*, not an individual causal hypothesis.
 
+**HUNTERS Act II, Scene 3, Video 11 — November 2026:** User reported that Kai's dialogue was synthesized using a female voice. The user suggested that the line may have begun while Lyra's face was still on screen, leading to voice/identity confusion. The revised generation prompt explicitly assigns Kai a masculine adult male voice, requires a completed cut to Kai's visible face before his first word, and holds his mouth on screen through his full line; Lyra has a separate female voice assignment and her own face-first speaking window. **Outcome: retest not yet confirmed.** The early-audio/wrong-face explanation is a **plausible unisolated mechanism**, not an established cause. Preserve both the voice-lock and face-before-voice safeguards for future dialogue conversion.
+
+**HUNTERS Act II, Scene 3, Videos 11–15 — November 2026:** The user reported that MiniMax can vocalize dialogue quoted in previous/next storyboard context even when phrased as a negative instruction. Conversion prompts were revised to keep only the present video's authorized speech, excluding adjacent-video lines from all sections and avoiding negative instructions that quote them. **Outcome: no confirmed post-revision generation result recorded here.** The prompt-contamination behavior is **user-reported**, while the effectiveness of this specific revision for these clips remains **unverified**.
+
 **Earlier v1.4 evidence retained:** Scene 3 Video 09 (action overrun/wrong speaking face) and Video 12 (post-line garbage speech) were reported successfully regenerated. Scene 5 Videos 02/03/04/06 and Scene 6 Videos 08/12 contain previously recorded failure reports and proposed safeguards; do not retroactively mark them successful without explicit outcome confirmation. A screenplay correction about Dr. Mimi Vale's identity is a source-authorized script change, not a MiniMax synthesis failure.
+
+**GHOSTLINE Scene 12 — November 17, 2026, user-reported results:**
+- **Video 03:** First attempt successfully excluded future-video speech but skipped storyboard Panel 4. The generation remained on Kai while Rei's final sentence played in a female voice and Kai's lips synchronized. Revised prompt expanded the clip from 9 to 12 seconds, reserved four distinct shot windows (0–2.5, 2.5–6, 6–8, 8–12), enforced a hard cut to Rei at 8 seconds, and established her face before the final line. User subsequently reported the videos generated without the problems.
+- **Video 04:** Earlier generation had included speech belonging to the following video, present in a source handoff. Regeneration isolated current-video lines and emphasized affirmative silence, soundscape, and exact four-shot timing. User reported success.
+- **Video 05:** Rei previously echoed Kai's final word during a storyboard-specified silent reaction. Regeneration specified a two-second closed-mouth reaction, eye-based acting, and a single authoritative dialogue tag for Kai's word. User reported success.
+- **Interpretation:** The combined corrections were successful by user report; exact causal contributions of positive wording, source sanitization, longer duration, explicit cuts, and mouth-rest instructions are **not experimentally isolated**. Retain all as preventive practices rather than guarantees.
 
 **November 2026 repairs discussed with user:**
 - Ryan 'Broadcast it': repeated final line; remove duplicate speech-event representation, especially in soundscape.
@@ -183,15 +262,15 @@ Maintain a concise log for each test: clip identifier, failure symptom, revised 
 - Scene 9 Video 04: officer's statement was split and remote garbage responses appeared during Alex's shot; consolidate the officer's full final statement in Shot 3, leave Shot 4 silent, remove radio-conversation framing, and shorten unnecessary post-line intervals. User subsequently reported the videos generated without problems; do not claim which individual adjustment caused success.
 - Ben apartment storyboard: contact-sheet animation at opening; stronger physical first-frame description and sequential full-screen reconstruction proposed. A successful retest of this specific correction has not been separately established.
 
-**Scope:** This file supersedes Dialogue Reliability Protocol v1.5 only. The text-only input rule applies throughout: never demand a storyboard image from the user in ChatGPT. Do not silently edit the official guidelines or Stylistic Preferences.txt. Continue to update this protocol with new observed failure patterns, but avoid accumulating duplicate rules; revise the applicable core rule and record the case briefly here.
+**Scope:** This file supersedes Dialogue Reliability Protocol v2.0. The text-only input rule applies throughout: never demand a storyboard image from the user in ChatGPT. Do not silently edit the official guidelines or Stylistic Preferences.txt. Continue to update this protocol with new observed failure patterns, but avoid accumulating duplicate rules; revise the applicable core rule and record the case briefly here.
 
 ## 19. Required conversion sequence (operational order)
 
-1. Read all four reference files in the required order; report inaccessible files.
+1. Read all three mandatory reference files in the required order; report inaccessible mandatory files. Do not request or require `Minimax Positive Prompts.txt`.
 2. Verify the original written storyboard-generation prompt, any supplied script excerpt, total duration, and MiniMax reference-upload mapping. Do not ask for a storyboard image.
 3. Extract a shot inventory from the written prompt, including specified first-frame geometry and speaker mouth visibility; flag omissions without claiming visual inspection.
-4. Create exact dialogue manifest, stable speaker IDs, device-audio permissions, and silent-interval map.
-5. Optimize shot timing and intact event placement only within permitted authority; escalate unresolved conflicts.
-6. Draft six detailed MiniMax sections, with concrete frame-zero reconstruction, correct speaker-first dialogue, natural vocal release, and explicit authorized audio states.
-7. Run all audits in Section 16. Repair deficiencies before delivery.
+4. Sanitize cross-video context **before drafting**, including physical choreography under Section 2B: retain nonverbal continuity only; quarantine previous/next-video speech, including quoted negative examples and fragments, from the generation source. Create exact **current-video-only** dialogue manifest, stable speaker IDs, device-audio permissions, and silent-interval map.
+5. Estimate natural speech time per line, reserve every panel including the final speaking shot, and optimize timing only within permitted authority. **Stop and ask** about extension or splitting when any dialogue or panel cannot fit naturally.
+6. Draft six detailed MiniMax sections, with concrete frame-zero reconstruction, positive sound/performance descriptions, correct speaker-first dialogue, natural vocal release, explicit silent intervals, and exact cut times.
+7. Run all audits in Section 16, including the two-pass cross-video quotation/fragments scan, natural dialogue-duration feasibility, final-panel cut, face-before-voice onset, and stable speaker/voice-register pairing. Repair deficiencies before delivery.
 8. Deliver operator header, compact shot schedule, and one complete copyable prompt; log test results and use the focused repair ladder if generation fails.
