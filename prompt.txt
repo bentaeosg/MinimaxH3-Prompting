@@ -1,0 +1,151 @@
+# THE TRIAL OF DEATH
+## SCENE 6 — THE PETITIONER
+### VIDEO 13 — THE QUESTION HE NEEDED ANSWERED
+
+**Video duration:** 15 seconds  
+**Film timeline:** 12:43–12:58  
+**Number of active storyboard panels:** Exactly 4  
+**Storyboard sheets:** 1  
+**Production protocol:** Master Storyboard Production Protocol v2.7
+
+## 1. GENERATION OBJECTIVE
+
+Create one production-ready storyboard sheet for a restrained, emotionally sophisticated supernatural courtroom drama. Every panel must be **ultra photorealistic, theatrical, cinematic**, like a frame photographed on a real physical set with natural faces and anatomy, believable dark stone, carved wood and cloth, practical optics, realistic exposure, motivated dimensional light and restrained film-grade color. Match the photographic finish and visual restraint of supplied Storyboard 01 without copying its compositions or using it as identity authority.
+
+Static storyboard image only. No video, illustration, painting, concept art, game-engine render, synthetic CGI, plastic skin, excess HDR, beauty smoothing, artificial glow, supernatural aura, extra people, audience, guards, captions, subtitles, title, dialogue text, speech bubbles, sound-effect lettering or visible instructions. Only small panel numbers may appear.
+
+## 2. AUTHORIZED ASSET MANIFEST AND COMPOSITE REGIONS
+
+The two supplied original references are composites. Use only their identified regions; never reproduce their composite arrangement, labels, neutral backdrops or turnaround poses.
+
+### Picture 0 — `char.png`
+
+- **Top-left — Ch DeathLocked:** Death, silver-haired man in the long textured black tribunal robe, black trousers and boots; identity, hair, physique and costume authority.
+- **Top-right — Ch Elias Tribunal:** Elias, dark-haired man in charcoal-grey jacket and light collarless shirt, seated silently beside Miriam; may remain off-screen.
+- **Bottom-left — Ch Judge1:** Judge, short dark hair and ivory robe with charcoal panels and restrained gold, seated behind the judicial desk; identity, hair, physique and costume authority.
+- **Bottom-right — Ch LifeLocked:** Life, blond man in embroidered ivory robe, waist sash and light boots; seated/standing silently across from Death; identity, hair, physique and costume authority.
+
+### Picture 1 — `env.png`
+
+- **Top-left — Ch Miriam Tribunal:** Miriam, brown shoulder-length hair with fringe, muted brown dress and darker sleeveless outer garment; seated silently with the wooden bird.
+- **Top-right — ENV-T02:** Celestial Tribunal architecture; dark stone chamber, western arched windows, columns, judicial platform and desk, accused platform, circular floor and eastern witness bench.
+- **Bottom-left — PROP-T01:** Petition opened with broken seal and writing facing upward; flat on the judicial desk.
+- **Bottom-right — PROP-T03:** Small carved wooden bird; held by Miriam at her lap, may remain off-screen.
+
+## 3. REFERENCE AUTHORITY AND INCOMING CONTINUITY
+
+Character regions control identity, hair, physique and wardrobe. ENV-T02 controls fixed architecture and furniture; PROP-T01 controls the petition; PROP-T03 controls the bird. Written continuity below controls blocking and support. Do not use any prior storyboard image as an image-generation reference; Storyboard 01 is a visual benchmark only.
+
+The sequence continues directly from Video 12. The raised judicial platform is north; entrance is south. Death stands on the low circular accused platform south of center, facing Life. Life stands west of the platform. The Judge remains seated behind the desk, petition open and flat on his anatomical left, broken seal and writing upward. Miriam and Elias remain seated on the eastern witness bench; Miriam supports the upright wooden bird in both hands. No one changes position.
+
+Exact dialogue in order:
+
+- Judge: “Why did you not simply ask to be relieved?”
+- Death: “Because I needed to know whether humanity could exist without me.”
+
+Death's answer is a single continuous sentence, not two lines. Panel 2 and Panel 3 show Death during the continuous response; cut between closer framings without any listener-only coverage while he speaks. Life, Miriam and Elias are silent. No one else speaks.
+
+## 4. ENVIRONMENT, LIGHTING AND COLOR LOCK
+
+Preserve ENV-T02's dark monumental stone chamber, fixed western arched windows, restrained gold column detail, elevated judicial platform and desk, circular floor pattern, low accused platform and eastern witness bench. Warm-neutral directional sunlight enters only through the established western apertures. Keep time of day, source direction, architectural shadows, exposure and warm stone color consistent. Dark stone supplies negative fill. Do not add lamps, furniture, weather, smoke, fog, particles or supernatural effects.
+
+For all visible faces, explicitly preserve motivated directional modelling, readable eyes, natural skin texture and nuanced shadow detail. Avoid flat frontal lighting. Reverse angles keep the same western source geometry and screen direction.
+
+## 5. CINEMATIC SEQUENCE STRATEGY
+
+The Judge's question is quiet and humane, not prosecutorial. Death's answer reveals the reason behind his petition; it is serious and measured, without self-pity or theatrical anger. Keep the Judge visible during his entire line and Death visible throughout his entire answer. Use a clear speaker-focused edit from Judge to Death, then remain with Death across the whole sentence. Let the final beat hold on Death after he has spoken. Life and witnesses do not react broadly or interrupt.
+
+## 6. MANDATORY STORYBOARD GRID
+
+- Canvas: 1536 × 1024 pixels.
+- Exact 2 × 2 grid of four equal active panels. Each active frame is exact 16:9.
+- Grid 1536 × 864 centered with 80-pixel top and bottom margins; no side margins. Thin consistent dividers.
+- Number panels 1–4 in reading order, small white numerals at upper-left.
+- No merged, enlarged, stretched or panoramic panels. No captions or visible text.
+- Whole-second, nonoverlapping, chronological, gap-free timings: Panel 1 0–4s; Panel 2 4–9s; Panel 3 9–12s; Panel 4 12–15s. Total exactly 15 seconds.
+
+## 7. SHOT-BY-SHOT PLAN
+
+### PANEL 1 — THE JUDGE ASKS
+**Timing:** 0–4 seconds (4 seconds)  
+**Dialogue:** Judge: “Why did you not simply ask to be relieved?”
+
+Show the Judge speaking the full question. His speaking face and mouth stay large, sharp and clearly visible; no cutaway during the line. His voice is gentle but direct. Death remains an attentive, silent listener, not the speaker.
+
+**CINEMATOGRAPHIC INTENT & CAMERA DESIGN:** Medium close-up of the Judge behind the judicial desk, framed chest-up with the carved upper edge of the desk visible low in frame. The warm shadowed tribunal remains softly recognizable, not a new location.
+
+**CAMERA-RELATIVE BLOCKING & VISIBLE ORIENTATION:** Judge stays seated behind the desk, facing south toward Death on the accused platform. Camera is south of the desk and slightly east of the central axis, showing the Judge's natural three-quarter face. His eyes stay on Death, not the camera.
+
+**PHYSICAL ORIENTATION, SUPPORT & INTERACTION GEOMETRY:** Judge's seated weight remains supported by his chair. Both forearms rest naturally near the desk edge without touching the petition. The petition remains flat to his anatomical left, seal and writing upward. No gesturing or standing.
+
+**CINEMATOGRAPHY — LIGHTING DESIGN:** Western aperture light keys the Judge's far cheek and robe shoulder; the near cheek holds a controlled readable shadow. Use natural short lighting, gentle negative fill and clear eyes. The contrast makes his question compassionate, not severe.
+
+### PANEL 2 — DEATH BEGINS HIS ANSWER
+**Timing:** 4–9 seconds (5 seconds)  
+**Dialogue:** Death begins: “Because I needed to know”
+
+Death visibly begins the one continuous answer. Keep his face and speaking mouth in sharp focus for all words. This panel ends as he continues the same sentence; it must not feel like a completed thought or a separate line. Life remains silent and may appear only as a soft, motionless foreground shoulder.
+
+**CINEMATOGRAPHIC INTENT & CAMERA DESIGN:** Intimate medium close-up of Death from chest-up, his silver hair and black textured robe legible. Camera holds steady. Frame his face large enough for clear speaker identity, with no distracting background detail.
+
+**CAMERA-RELATIVE BLOCKING & VISIBLE ORIENTATION:** Death remains standing on the low accused platform and facing Life to the west. Camera stays on the Judge/Life side of the established north-south axis, showing a natural three-quarter view. Death looks toward Life just off camera, never into the lens.
+
+**PHYSICAL ORIENTATION, SUPPORT & INTERACTION GEOMETRY:** Death remains balanced with both boots supported by the platform. His hands stay relaxed at his sides; no gesture or step. The platform and floor remain fixed.
+
+**CINEMATOGRAPHY — LIGHTING DESIGN:** Western window light keys the far plane of Death's face and silver hair; camera-near cheek remains in shaped, readable shadow. Restrained short lighting and negative fill, natural skin, subtle warm-neutral edge. His eyes stay readable, the expression burdened but controlled.
+
+### PANEL 3 — THE SENTENCE CONTINUES
+**Timing:** 9–12 seconds (3 seconds)  
+**Dialogue:** Death continues: “whether humanity could exist without me.”
+
+This is the uninterrupted continuation and completion of Death's same sentence. Keep Death visibly speaking for the complete phrase; do not cut to a listener or imply a voice-over. No other mouth moves.
+
+**CINEMATOGRAPHIC INTENT & CAMERA DESIGN:** Continue on Death in a slightly tighter close-up than Panel 2, preserving axis, lens perspective and light direction. His eyes and mouth are clear. The closer frame may reveal a subtle tightening around the eyes as he reaches “without me,” restrained and natural.
+
+**CAMERA-RELATIVE BLOCKING & VISIBLE ORIENTATION:** Death's body and gaze remain in the same position toward Life. Do not turn him to camera or reverse the screen direction. Life remains off-screen and silent.
+
+**PHYSICAL ORIENTATION, SUPPORT & INTERACTION GEOMETRY:** No change of stance or hand position. Death remains supported by both feet on the accused platform. No prop enters the shot.
+
+**CINEMATOGRAPHY — LIGHTING DESIGN:** Maintain the exact western window key from Panel 2, with the far facial plane illuminated and the near plane falling into controlled shadow with readable eyes. Do not shift or flatten light during the closer shot. Quiet contrast emphasizes the cost of the admission.
+
+### PANEL 4 — THE WEIGHT OF HIS ANSWER
+**Timing:** 12–15 seconds (3 seconds)  
+**Dialogue:** None.
+
+Hold on Death in silence after he completes the sentence. His gaze rests toward Life, then lowers a fraction in quiet self-recognition. No tears, collapse or large gesture. Life remains off-screen and silent; the Judge, Miriam and Elias remain still.
+
+**CINEMATOGRAPHIC INTENT & CAMERA DESIGN:** Close-up on Death's face and upper robe, held without camera movement. Keep natural skin texture, slight eye tension and silver hair crisp, with the chamber softly out of focus. No reaction insert.
+
+**CAMERA-RELATIVE BLOCKING & VISIBLE ORIENTATION:** Death remains on the accused platform in the same three-quarter orientation toward Life. Only his gaze lowers slightly; he does not change location or face the lens.
+
+**PHYSICAL ORIENTATION, SUPPORT & INTERACTION GEOMETRY:** Body remains upright and feet stay planted. Hands remain relaxed and out of the close frame. All unseen characters remain in their established positions.
+
+**CINEMATOGRAPHY — LIGHTING DESIGN:** Keep the fixed western aperture key on Death's far cheek and silver hair; the camera-near side remains in sculpted shadow with both eyes readable. Restrained negative fill and warm-neutral tone. No artificial glow or lighting change.
+
+## 8. PERFORMANCE, SOUND AND DIALOGUE RESTRICTIONS
+
+Verbatim dialogue and attribution:
+
+- Judge: “Why did you not simply ask to be relieved?”
+- Death: “Because I needed to know whether humanity could exist without me.”
+
+Judge's mouth moves only during his question. Death's mouth moves only during his answer, visibly across Panels 2 and 3 as one continuous sentence. No line overlap, improvised words, substitution, off-screen speech, voice-over, whispered duplicate or non-speaker lip movement. No visible text in the image. Downstream sound: quiet chamber tone, restrained breath, a small silence after Death's answer, no music sting or supernatural effect.
+
+## 9. PROHIBITED DEVIATIONS
+
+- No additional people, audience, guards or new furniture.
+- No identity, wardrobe, architecture, petition, bird or lighting geography changes.
+- No shift in tribunal geography, eyeline, axis or character position.
+- No cutaway from either speaker during their line, no off-screen or voice-over dialogue, no invented dialogue.
+- Do not divide Death's answer into two separate lines; Panel 3 continues Panel 2 without a pause or speaker change.
+- No gesturing, stepping, touching, sudden emotion or melodramatic expression.
+- No impossible anatomy, floating objects, new props or supernatural effects.
+- No text, captions, subtitles, labels, speech balloons or annotations.
+- No plastic skin, painterly rendering, synthetic CGI, flat frontal light, artificial glow or excess HDR.
+- No merged, stretched, panoramic or materially non-16:9 active panels.
+
+## 10. OUTGOING CONTINUITY HANDOFF
+
+At the end of Panel 4, Death remains on the accused platform facing Life, gaze lowered slightly after answering. Life remains west of the platform, silent and facing Death. The Judge remains seated behind the desk, facing Death. Miriam and Elias remain seated on the eastern witness bench; Miriam holds the upright wooden bird in both hands. The petition stays open and flat on the Judge's anatomical left, seal and writing upward. No one relocates. Western sunlight and architectural shadows remain fixed. The next video begins with Death's quiet admission: “I hoped it could.”
+
+**Generate exactly one four-panel storyboard sheet now.**
